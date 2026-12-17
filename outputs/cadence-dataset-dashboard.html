@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaDENCE Dataset Dashboard</title>
+<style>
+:root{color-scheme:light;--ink:#172a38;--muted:#5e707e;--line:#dbe3e8;--paper:#f4f7f8;--surface:#fff;--teal:#177e78;--teal-soft:#d9eeea;--amber:#a35c10;--amber-bg:#fff3df;--blue:#365f87;--blue-soft:#e8f0f7;--shadow:0 10px 30px rgba(24,48,64,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}main{max-width:1180px;margin:0 auto;padding:38px 24px 50px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:var(--teal)}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.035em;margin-top:8px}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:15px}a{color:var(--teal);text-underline-offset:3px}.subhead{color:var(--muted);margin-top:9px}.meta{margin-top:17px;display:flex;gap:9px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface);padding:5px 10px;color:var(--muted);font-size:12px}.warning{margin-top:24px;padding:14px 16px;border-left:4px solid #d48b2b;background:var(--amber-bg);color:#71420d;border-radius:6px}.warning strong{display:block;color:#663a08;margin-bottom:2px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 18px}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat{padding:16px 17px}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-value{font-size:27px;font-weight:650;letter-spacing:-.035em;margin-top:6px;font-variant-numeric:tabular-nums}.stat-note{font-size:12px;color:var(--muted);margin-top:2px}.grid{display:grid;grid-template-columns:1fr 1.18fr;gap:16px;align-items:start}.panel{padding:20px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}.panel-intro{color:var(--muted);font-size:13px;margin-top:4px}.signal-list{display:grid;gap:17px;margin-top:8px}.signal-row{display:grid;grid-template-columns:minmax(75px,1fr) minmax(135px,1.35fr) 78px;gap:12px;align-items:center}.signal-name{font-size:13px;font-weight:600}.track{height:12px;border-radius:10px;background:#e9eef1;position:relative;overflow:hidden}.fill{height:100%;border-radius:10px;background:var(--teal)}.fill.blue{background:var(--blue)}.signal-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:7px 90px 0 calc(33.333% + 12px)}.small-note{font-size:12px;color:var(--muted);margin-top:17px}.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:17px}.control{display:grid;gap:5px;font-size:12px;color:var(--muted);font-weight:600}.control select{min-height:38px;border:1px solid #cad5dc;border-radius:7px;padding:7px 28px 7px 9px;background:white;color:var(--ink);font:inherit;font-size:13px}.bar-list{display:grid;gap:12px}.bar-row{display:grid;grid-template-columns:minmax(100px,150px) minmax(80px,1fr) minmax(62px,86px);gap:10px;align-items:center}.bar-label{font-size:12px;color:var(--ink);overflow-wrap:anywhere}.bar-track{height:13px;background:#edf1f3;border-radius:9px;overflow:hidden}.bar-fill{height:100%;background:var(--teal);border-radius:9px;min-width:2px;transition:width .25s ease}.bar-value{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;font-weight:650}.axis{display:flex;justify-content:space-between;margin:8px 88px 0 160px;color:var(--muted);font-size:11px}.live{min-height:20px;margin-top:11px;color:var(--muted);font-size:12px}.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.insight{padding:16px 17px;background:var(--surface);border-top:3px solid var(--teal);border-radius:8px;box-shadow:var(--shadow)}.insight strong{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:5px}.insight p{font-size:13px;color:var(--muted)}.limits{margin-top:17px;padding:18px 20px;background:#edf3f5;border-radius:10px;color:#425764;font-size:13px}.limits h2{font-size:15px;margin-bottom:6px}.limits p+p{margin-top:6px}.footer{margin-top:21px;padding-top:15px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.footer p+p{margin-top:4px}.tabnums{font-variant-numeric:tabular-nums}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.insights{grid-template-columns:1fr}.panel{padding:17px}}
+@media(max-width:480px){main{padding:25px 14px 35px}.stat{padding:13px}.stat-value{font-size:23px}.signal-row{grid-template-columns:75px minmax(90px,1fr) 68px;gap:8px}.scale{margin-left:83px;margin-right:76px}.bar-row{grid-template-columns:95px minmax(64px,1fr) 65px;gap:7px}.axis{margin-left:102px;margin-right:70px}.panel-head{display:block}.controls{display:grid;grid-template-columns:1fr 1fr}.control select{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Network analytics · Dataset profile</div>
+    <h1>CaDENCE call-event dataset</h1>
+    <p class="subhead">What the released call-disconnection records show about signal quality, radio technology, and drop labels.</p>
+    <div class="meta"><span class="pill">Release v1.4</span><span class="pill">9 Mar – 14 Jun 2024</span><span class="pill">98 daily partitions</span><span class="pill">125.5M records</span></div>
+  </header>
+
+  <section class="warning" aria-label="Dataset interpretation warning">
+    <strong>Important: this release overrepresents dropped calls.</strong>
+    17.45% of released rows are labeled as drops. This is a property of the published sample, not the real-world network drop rate. Treat group percentages below as comparisons within this release only.
+  </section>
+
+  <section class="stats" aria-label="Dataset summary">
+    <article class="stat"><div class="stat-label">Call events</div><div class="stat-value">125.5M</div><div class="stat-note">125,532,358 Parquet rows</div></article>
+    <article class="stat"><div class="stat-label">Drop-labeled rows</div><div class="stat-value">21.9M</div><div class="stat-note">17.45% of this release only</div></article>
+    <article class="stat"><div class="stat-label">Mean RSRP difference</div><div class="stat-value">−4.42 dB</div><div class="stat-note">Drop-labeled vs non-drop rows</div></article>
+    <article class="stat"><div class="stat-label">Parquet data</div><div class="stat-value">511.7 MB</div><div class="stat-note">98 files · all 20 fields present</div></article>
+  </section>
+
+  <section class="grid" aria-label="Signal comparison and grouped drop patterns">
+    <article class="panel">
+      <div class="panel-head"><div><h2>Average signal by call label</h2><p class="panel-intro">Lower (more negative) values indicate weaker signal.</p></div></div>
+      <div class="signal-list" role="img" aria-label="Average RSRP and RSRQ are more negative for drop-labeled events than non-drop events.">
+        <div class="signal-row"><div class="signal-name">RSRP · drop</div><div class="track"><div class="fill" style="width:40.46%"></div></div><div class="signal-value">−99.77 dBm</div></div>
+        <div class="signal-row"><div class="signal-name">RSRP · non-drop</div><div class="track"><div class="fill blue" style="width:49.32%"></div></div><div class="signal-value">−95.34 dBm</div></div>
+        <div class="signal-row"><div class="signal-name">RSRQ · drop</div><div class="track"><div class="fill" style="width:48.13%"></div></div><div class="signal-value">−12.78 dB</div></div>
+        <div class="signal-row"><div class="signal-name">RSRQ · non-drop</div><div class="track"><div class="fill blue" style="width:53.00%"></div></div><div class="signal-value">−12.05 dB</div></div>
+      </div>
+      <div class="small-note">RSRP scale: −120 to −70 dBm. RSRQ scale: −20 to −5 dB. Means describe records in this release.</div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head"><div><h2>Drop patterns by group</h2><p class="panel-intro">Switch the grouping and measure. Shares are within the released subset.</p></div></div>
+      <div class="controls">
+        <label class="control" for="grouping">Group by<select id="grouping"><option value="rsrp">Signal strength (RSRP)</option><option value="rat">Disconnect RAT code</option><option value="handover">RAT handover flag</option></select></label>
+        <label class="control" for="measure">Show<select id="measure"><option value="share">Drop-labeled share</option><option value="count">Drop-labeled records</option></select></label>
+      </div>
+      <div id="chartTitle" class="small-note" style="margin:0 0 10px;color:var(--ink);font-weight:600">Share of records labeled as dropped within each RSRP band</div>
+      <div id="bars" class="bar-list" role="img" aria-label="Interactive bars showing drop-labeled share by RSRP band"></div>
+      <div id="axis" class="axis" aria-hidden="true"></div>
+      <div id="chartSummary" class="live" aria-live="polite"></div>
+    </article>
+  </section>
+
+  <section class="insights" aria-label="Key observed patterns">
+    <article class="insight"><strong>−4.42 dB RSRP</strong><p>Drop-labeled records have weaker mean RSRP than non-drop records (−99.77 vs −95.34 dBm).</p></article>
+    <article class="insight"><strong>39.33% vs 12.29%</strong><p>Within this release, the weakest RSRP band has a higher drop-labeled share than the strongest band.</p></article>
+    <article class="insight"><strong>20.84% vs 13.11%</strong><p>Within this release, rows marked with a RAT handover have a higher drop-labeled share than rows without one.</p></article>
+  </section>
+
+  <aside class="limits">
+    <h2>How to read this</h2>
+    <p>These are descriptive associations in a drop-enriched release. They do not establish that weak signal or a handover caused a call drop, and they should not be used as population failure rates.</p>
+    <p>The data contains call-disconnection events and device-side radio context; it is not a full operator CDR plus network-counter timeline. Root-cause claims require matching incident and counter evidence.</p>
+  </aside>
+
+  <footer class="footer">
+    <p>Source: Matias et al., <em>CaDENCE: a large-scale call disconnection event dataset from consumer Android devices</em>, release v1.4. <a href="https://doi.org/10.5281/zenodo.18918866" target="_blank" rel="noreferrer">Dataset DOI</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.</p>
+    <p>Analysis covers 125,532,358 released records. The CSV preview was not used for statistical calculations.</p>
+  </footer>
+</main>
+<script>
+const profile={
+  rsrp:{title:'Share of records labeled as dropped within each RSRP band',axis:'Share of group labeled dropped',unit:'%',items:[
+    {label:'Below −115 dBm',share:39.33,count:2306660},{label:'−115 to −106 dBm',share:21.71,count:5495578},{label:'−105 to −96 dBm',share:17.24,count:6521110},{label:'−95 to −86 dBm',share:14.22,count:4322681},{label:'−85 to −76 dBm',share:12.54,count:2203200},{label:'−75 dBm or stronger',share:12.29,count:1052105}]},
+  rat:{title:'Share of records labeled as dropped within each disconnect RAT code',axis:'Share of group labeled dropped',unit:'%',items:[
+    {label:'RAT code 13',share:14.99,count:16503711},{label:'RAT code 18',share:34.90,count:2891375},{label:'RAT code 20',share:34.99,count:2506248}]},
+  handover:{title:'Share of records labeled as dropped by handover flag',axis:'Share of group labeled dropped',unit:'%',items:[
+    {label:'Handover true',share:20.84,count:14678338},{label:'Handover false',share:13.11,count:7222996}]}
+};
+const fmt=n=>new Intl.NumberFormat('en-US').format(n);
+const group=document.getElementById('grouping'), measure=document.getElementById('measure');
+function render(){
+  const d=profile[group.value], mode=measure.value;
+  const vals=d.items.map(x=>mode==='share'?x.share:x.count), max=Math.max(...vals)*1.08;
+  document.getElementById('chartTitle').textContent=mode==='share'?d.title:'Number of drop-labeled records by '+group.options[group.selectedIndex].text.toLowerCase();
+  document.getElementById('axis').innerHTML='<span>0</span><span>'+ (mode==='share'?Math.ceil(max)+'%':fmt(Math.ceil(max))) +'</span>';
+  document.getElementById('bars').innerHTML=d.items.map(x=>{
+    const v=mode==='share'?x.share:x.count;
+    const label=mode==='share'?v.toFixed(2)+'%':fmt(v);
+    const aria=mode==='share'?`${x.label}: ${v.toFixed(2)} percent drop-labeled in this release group`: `${x.label}: ${fmt(v)} drop-labeled records`;
+    return `<div class="bar-row"><div class="bar-label">${x.label}</div><div class="bar-track" role="presentation"><div class="bar-fill" style="width:${(v/max*100).toFixed(2)}%" aria-hidden="true"></div></div><div class="bar-value" aria-label="${aria}">${label}</div></div>`;
+  }).join('');
+  document.getElementById('chartSummary').textContent=mode==='share'?'Denominator: all records in each displayed group within the released dataset.': 'Counts include drop-labeled rows only; the release overrepresents these events.';
+}
+group.addEventListener('change',render);measure.addEventListener('change',render);render();
+</script>
+</body>
+</html>
+

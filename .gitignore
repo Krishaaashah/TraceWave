@@ -1,0 +1,26 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Downloaded datasets
+dataset/
+data/
+*.parquet
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+
+# Native build outputs and toolchain caches
+c-call-analysis/build/
+c-call-analysis/build-*/
+work/toolchain/
+work/build/
+*.dll
+*.dll.a
+*.obj
+*.lib
+*.a
+*.exe
+

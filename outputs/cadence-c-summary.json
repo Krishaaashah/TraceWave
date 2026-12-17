@@ -1,0 +1,116 @@
+{
+  "dataset": {
+    "name": "CaDENCE release v1.4",
+    "date_start": "2024-03-09",
+    "date_end": "2024-06-14",
+    "parquet_files": 98,
+    "rows_read": 125532358,
+    "sampling_note": "Drop-enriched release; shares are descriptive within this release, not population drop rates."
+  },
+  "analysis": {
+    "total_events": 125532358,
+    "drop_labeled_events": 21901334,
+    "non_drop_events": 103631024,
+    "drop_labeled_share_within_release": 0.174468,
+    "by_disconnect_rat": [
+      {
+        "disconnect_rat": 18,
+        "drop_labeled": 2891375,
+        "non_drop": 5393954
+      },
+      {
+        "disconnect_rat": 13,
+        "drop_labeled": 16503711,
+        "non_drop": 93581576
+      },
+      {
+        "disconnect_rat": 20,
+        "drop_labeled": 2506248,
+        "non_drop": 4655494
+      }
+    ],
+    "by_handover": {
+      "false": {
+        "drop_labeled": 7222996,
+        "non_drop": 47886455
+      },
+      "true": {
+        "drop_labeled": 14678338,
+        "non_drop": 55744569
+      }
+    },
+    "by_rsrp_band": [
+      {
+        "band": "below -115 dBm",
+        "drop_labeled": 2306660,
+        "non_drop": 3557828
+      },
+      {
+        "band": "-115 to -106 dBm",
+        "drop_labeled": 5495578,
+        "non_drop": 19815466
+      },
+      {
+        "band": "-105 to -96 dBm",
+        "drop_labeled": 6521110,
+        "non_drop": 31314973
+      },
+      {
+        "band": "-95 to -86 dBm",
+        "drop_labeled": 4322681,
+        "non_drop": 26067280
+      },
+      {
+        "band": "-85 to -76 dBm",
+        "drop_labeled": 2203200,
+        "non_drop": 15365454
+      },
+      {
+        "band": "-75 dBm or stronger",
+        "drop_labeled": 1052105,
+        "non_drop": 7510023
+      }
+    ],
+    "by_rsrq_band": [
+      {
+        "band": "below -16 dB",
+        "drop_labeled": 2486961,
+        "non_drop": 6060009
+      },
+      {
+        "band": "-16 to -14 dB",
+        "drop_labeled": 5698555,
+        "non_drop": 22690852
+      },
+      {
+        "band": "-13 to -11 dB",
+        "drop_labeled": 9392944,
+        "non_drop": 45392824
+      },
+      {
+        "band": "-10 to -8 dB",
+        "drop_labeled": 3854859,
+        "non_drop": 26478124
+      },
+      {
+        "band": "-7 dB or stronger",
+        "drop_labeled": 468015,
+        "non_drop": 3009215
+      }
+    ],
+    "signal_means": {
+      "drop_labeled": {
+        "rsrp_mean_dbm": -99.766,
+        "rsrp_count": 21901334,
+        "rsrq_mean_db": -12.7758,
+        "rsrq_count": 21901334
+      },
+      "non_drop": {
+        "rsrp_mean_dbm": -95.3421,
+        "rsrp_count": 103631024,
+        "rsrq_mean_db": -12.0451,
+        "rsrq_count": 103631024
+      }
+    }
+  }
+}

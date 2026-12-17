@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-17T19:08:08.073272+00:00",
+  "repository": "C:\\Users\\krisha\\Desktop\\incedo-project\\network-ops-ai",
+  "mode": "read-only scan; local rules are deterministic; no files changed",
+  "external_ai_request": "No findings were sent to an external AI service.",
+  "files_scanned": 26,
+  "external_scanners_available": {},
+  "ai_triage": {
+    "status": "not_requested"
+  },
+  "finding_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "findings": [],
+  "limitations": [
+    "This is a starter rule set, not a replacement for a maintained SAST, secret, or dependency scanner.",
+    "Matches require human review and may be false positives.",
+    "Dependency vulnerability checks require an installed scanner and network access."
+  ]
+}

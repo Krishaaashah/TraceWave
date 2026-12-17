@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>TraceWave · Network analytics</title>
+  <style>
+    :root{font-family:Inter,"Segoe UI",system-ui,sans-serif;color:#192435;background:#f5f7fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#68758a;--line:#e1e6ef;--blue:#4059c7;--blue-dark:#3047ad;--teal:#167d70;--surface:#fff;--soft:#eef2ff;--shadow:0 10px 30px rgba(24,40,78,.055)}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit}
+    .topbar{height:72px;background:rgba(255,255,255,.88);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1360px)/2));position:sticky;top:0;z-index:2;backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em}.logo{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#5672e8,#3549b7);display:grid;place-items:center;color:#fff}.logo svg{width:20px;height:20px}.local-pill{display:flex;align-items:center;gap:8px;border:1px solid #d8e7e2;background:#f2faf6;color:#24634d;padding:7px 11px;border-radius:999px;font-size:12px;font-weight:650}.dot{height:7px;width:7px;border-radius:50%;background:#2cab75}
+    .layout{max-width:1360px;margin:0 auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:30px;padding:28px 24px 56px}.rail{position:sticky;top:96px;height:calc(100vh - 120px);display:flex;flex-direction:column}.rail-title{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#9aa4b4;font-weight:750;margin:13px 11px 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;border-radius:9px;padding:11px 12px;color:#657187;font-size:13px;font-weight:620;display:flex;align-items:center;gap:11px}.nav button:hover,.nav button.active{background:#e9edff;color:#344cb6}.nav .icon{width:18px;height:18px;display:grid;place-items:center}.nav svg{width:17px;height:17px}.rail-note{margin-top:auto;background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;color:var(--muted);font-size:11px;line-height:1.55}.rail-note strong{display:block;color:#27344a;font-size:12px;margin-bottom:5px}
+    main{min-width:0}.welcome{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin:5px 0 22px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--blue);font-weight:750}.welcome h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.045em;line-height:1.13;margin:7px 0 8px}.welcome p{color:var(--muted);margin:0;font-size:14px}.date-pill{font-size:12px;color:#68758a;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;white-space:nowrap}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.run-card{padding:19px 21px;margin-bottom:17px}.run-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.run-head h2{font-size:15px;margin:0;letter-spacing:-.015em}.run-head p{margin:4px 0 0;font-size:12px;color:var(--muted)}.run-state{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:7px}.run-state .dot{background:#b3bdca}.run-state.running .dot{background:#e2a035;animation:pulse 1s infinite alternate}.run-state.done .dot{background:#2cab75}.run-state.failed .dot{background:#d45757}@keyframes pulse{to{opacity:.38}}
+    .run-controls{display:grid;grid-template-columns:minmax(210px,1fr) auto auto;gap:11px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:11px;color:#6c788c;font-weight:650}.field input{height:39px;border:1px solid #d9dfeb;border-radius:8px;padding:0 11px;color:#344158;background:#fff;font-size:12px;min-width:0}.check{height:39px;display:flex;align-items:center;gap:8px;font-size:12px;color:#4d5b71;padding:0 6px;white-space:nowrap}.check input{accent-color:var(--blue);width:15px;height:15px}.primary,.secondary{border:0;border-radius:8px;height:39px;padding:0 15px;font-size:12px;font-weight:700;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}.primary{background:var(--blue);color:white;box-shadow:0 4px 12px #4059c733}.primary:hover{background:var(--blue-dark)}.secondary{background:#eff2f8;color:#44516a}.secondary:hover{background:#e6eaf3}.primary:disabled,.secondary:disabled{opacity:.52;cursor:wait}
+    .notice{display:none;margin-top:13px;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.45}.notice.show{display:block}.notice.info{background:#f0f4ff;color:#40518b}.notice.error{background:#fff2f0;color:#9c3f36}.notice.success{background:#effaf3;color:#24634d}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat{padding:16px 17px;min-height:110px}.stat-top{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#758197;font-size:11px;font-weight:630}.stat-icon{width:28px;height:28px;background:#eff2ff;color:var(--blue);border-radius:8px;display:grid;place-items:center}.stat-icon svg{width:15px;height:15px}.stat-value{font-size:25px;letter-spacing:-.04em;font-weight:740;margin-top:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stat-foot{font-size:10px;color:#8c97a9;margin-top:2px}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:25px 1px 12px}.section-head h2{font-size:15px;margin:0;letter-spacing:-.018em}.section-head p{font-size:11px;color:var(--muted);margin:4px 0 0}.content-card{overflow:hidden}.content-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);background:#fcfdff}.content-toolbar select{height:34px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:0 10px;color:#344158;font-size:12px}.stamp{font-size:10px;color:#98a1af}.report-view{height:530px;overflow:auto;padding:25px clamp(20px,4vw,46px);color:#29374d;background:#fff;font-size:14px;line-height:1.78}.report-view h1{font-size:25px;letter-spacing:-.035em;line-height:1.2;margin:0 0 20px}.report-view h2{font-size:18px;letter-spacing:-.02em;margin:25px 0 10px;padding-bottom:7px;border-bottom:1px solid #e8ebf1}.report-view h3{font-size:15px;margin:18px 0 7px}.report-view p{margin:8px 0 15px}.report-view ul,.report-view ol{padding-left:23px;margin:8px 0 16px}.report-view li{padding-left:3px;margin:5px 0}.report-view blockquote{border-left:3px solid #8293e4;margin:14px 0;padding:9px 15px;background:#f5f6ff;color:#56627a;border-radius:0 8px 8px 0}.report-view code{font:12px "Cascadia Code",Consolas,monospace;background:#f0f2f7;border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}.report-view strong{color:#202c40}.security-summary{max-width:760px}.security-summary h3{margin-top:0}.security-summary p{color:#56647b}.security-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0}.security-card{padding:13px;border:1px solid var(--line);border-radius:9px;background:#fbfcff}.security-card small{display:block;color:#768197;font-size:10px}.security-card strong{display:block;font-size:20px;margin-top:4px}.security-help{padding:12px 14px;background:#f1f5fb;border-radius:8px;font-size:12px!important}.empty{color:#8792a4;font:13px/1.7 "Segoe UI",sans-serif;text-align:center;padding:55px 25px}.dashboard{width:100%;height:760px;border:0;background:#f5f7f8;display:block}.log{max-height:190px;min-height:72px;overflow:auto;margin:0;padding:13px 16px;background:#131b2b;color:#d9e2f2;white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.55 "Cascadia Code",Consolas,monospace}.log:empty:after{content:"Run a task to see its progress here.";color:#7f8ba0;font-family:"Segoe UI",sans-serif}.section[hidden]{display:none!important}.footnote{font-size:10px;color:#8b96a7;line-height:1.6;margin:12px 3px 0}
+    @media(max-width:1000px){.layout{grid-template-columns:1fr;padding-top:20px}.rail{position:static;height:auto;display:block}.rail-title,.rail-note{display:none}.nav{display:flex;overflow:auto;padding:0 0 10px}.nav button{white-space:nowrap}.run-controls{grid-template-columns:1fr auto}.field{grid-column:1/-1}.check{justify-self:start}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.topbar{height:60px;padding:0 15px}.layout{padding:16px 14px 35px;gap:12px}.welcome{display:block}.date-pill{display:inline-flex;margin-top:12px}.run-card{padding:16px}.run-controls{grid-template-columns:1fr 1fr}.field{grid-column:1/-1}.check{grid-column:1/-1}.primary{grid-column:1/-1}.stats{gap:9px}.stat{padding:13px;min-height:96px}.stat-value{font-size:21px}.report-view{height:480px;padding:18px 16px;font-size:13px}.security-cards{grid-template-columns:1fr 1fr}.dashboard{height:680px}.stamp{display:none}}
+    @media print{body{background:#fff}.topbar,.rail,.welcome,.run-card,.stats,.section-head,.content-toolbar,.footnote,.log{display:none!important}.layout{display:block;max-width:none;padding:0;margin:0}.report-view{height:auto;max-height:none;overflow:visible;padding:0 4mm;font-size:11pt;line-height:1.55}.report-view h1{font-size:21pt}.report-view h2{font-size:15pt;break-after:avoid}.report-view h3{font-size:12pt;break-after:avoid}.report-view li,.report-view blockquote{break-inside:avoid}.content-card{border:0;box-shadow:none;overflow:visible}.section[hidden]{display:none!important}.dashboard{height:auto;min-height:180mm}}
+    /* A warm field-notes theme: quiet surfaces, ink-blue navigation, signal-green accents. */
+    :root{--ink:#182436;--muted:#637087;--line:#dce1e7;--blue:#334cb4;--blue-dark:#273c9c;--teal:#608b21;--surface:#fffefa;--soft:#edf2d8;--shadow:0 8px 24px rgba(25,38,58,.045)}
+    body{background:#f1f2ed;color:var(--ink)}
+    .topbar{background:#172237;color:#f5f6f0;border-bottom:1px solid #27334a}
+    .brand{letter-spacing:-.035em}.logo{background:#c8df6b;color:#1b2737;border-radius:10px}
+    .local-pill{border-color:#39465c;background:#202d43;color:#d6e4a1}.local-pill .dot{background:#b8d75b}
+    .layout{gap:24px;padding-top:24px}
+    .rail{background:#172237;border-radius:16px;padding:17px 12px 13px;box-shadow:0 16px 34px rgba(21,34,55,.13)}
+    .rail-title{color:#8290a3;margin:8px 12px 13px}
+    .nav{gap:4px}.nav button{position:relative;color:#aeb8c8;padding:11px 12px}.nav button:hover{background:#22314b;color:#fff}.nav button.active{background:#263650;color:#fff}.nav button.active:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:#c8df6b}
+    .rail-note{background:#202d43;border-color:#35445d;color:#b4bfd0}.rail-note strong{color:#e2e8da}
+    .welcome{position:relative;overflow:hidden;background:linear-gradient(112deg,#fffefa 0%,#fffefa 64%,#eef2dc 100%);border:1px solid #e1e5d5;border-radius:16px;padding:22px 24px;margin:1px 0 17px;min-height:138px}.welcome:after{content:"";position:absolute;right:-31px;top:-124px;width:235px;height:235px;border:1px solid #cad59f;border-radius:50%;box-shadow:0 0 0 18px rgba(202,213,159,.10),0 0 0 39px rgba(202,213,159,.08)}.welcome>div,.welcome>.date-pill{position:relative;z-index:1}.welcome h1{font-size:clamp(29px,3.2vw,41px);letter-spacing:-.055em}.welcome .eyebrow{color:#627e26}.date-pill{background:rgba(255,255,255,.8);border-color:#d9dfc9}
+    .card{border-radius:12px;box-shadow:var(--shadow)}.run-card{border-top:3px solid #c8df6b;padding-top:17px}.run-head h2{font-size:16px}.run-controls{gap:14px}.primary{background:#172237;color:#fff;box-shadow:none}.primary:hover{background:#2a3953}.secondary{background:#ecf0dd;color:#35421c}.secondary:hover{background:#e2eacb}
+    .stats{gap:11px}.stat{border-radius:11px;box-shadow:none;border-top:2px solid #cbd4df}.stat:nth-child(1){border-top-color:#c8df6b}.stat:nth-child(2){border-top-color:#ed9a71}.stat:nth-child(3){border-top-color:#8ebbc6}.stat:nth-child(4){border-top-color:#9d9acb}.stat-icon{background:#f0f2e9;color:#546729}.stat-value{letter-spacing:-.055em}
+    .section-head{margin-top:28px}.section-head h2{font-size:16px}.content-card{border-radius:12px}.content-toolbar{background:#fafaf5}.report-view{background:#fffefa}.report-view h1{letter-spacing:-.04em}.report-view h2{color:#324a9a;border-bottom-color:#e1e5d8}.report-view blockquote{border-left-color:#a5c64c;background:#f4f6e8;color:#4c5b37}.report-view code{background:#eff1e8;color:#46552b}.log{border-radius:0 0 12px 12px}
+    .guide-intro{padding:20px 22px;background:#172237;color:#eef1e5;border-radius:14px;margin-bottom:14px}.guide-intro .eyebrow{color:#d3e58c}.guide-intro h2{font-size:22px;letter-spacing:-.035em;margin:7px 0}.guide-intro p{font-size:13px;color:#c0cad8;max-width:760px;line-height:1.7}.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-step{position:relative;padding:18px 19px;border:1px solid var(--line);border-radius:12px;background:#fffefa}.guide-step .step-no{color:#6e8c27;font:700 11px "Cascadia Code",Consolas,monospace;letter-spacing:.08em}.guide-step h3{font-size:15px;margin:8px 0 6px}.guide-step p,.guide-step li{font-size:12px;line-height:1.65;color:#58667c}.guide-step ul{padding-left:18px;margin:7px 0 0}.guide-step code{font:11px "Cascadia Code",Consolas,monospace;background:#f0f2e7;border-radius:4px;padding:2px 4px}.guide-wide{grid-column:1/-1}.guide-callout{padding:13px 15px;border-radius:9px;background:#f4f6e8;color:#465431;font-size:12px;line-height:1.65;margin-top:13px}
+    @media(max-width:1000px){.rail{padding:10px 12px}.nav button.active:before{top:auto;bottom:2px;left:12px;width:20px;height:2px}.guide-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.welcome{padding:18px;min-height:0}.welcome:after{right:-120px}.guide-grid{grid-template-columns:1fr}.guide-wide{grid-column:auto}.run-head{align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17h3l3-8 4 11 3-7h5"/><path d="M4 4v16h16"/></svg></span>TraceWave</div>
+    <span class="local-pill"><span class="dot"></span>Runs on this computer</span>
+  </div>
+  <div class="layout">
+    <aside class="rail">
+      <div class="rail-title">Workspace</div>
+      <nav class="nav" aria-label="Main navigation">
+        <button class="active" data-view="overview"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg></span>Overview</button>
+        <button data-view="dashboard"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M8 15l3-4 3 2 5-7"/></svg></span>Dataset dashboard</button>
+        <button data-view="reports"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h7M9 17h7"/></svg></span>Reports</button>
+        <button data-view="security"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>Security scan</button>
+        <button data-view="how"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-.9.7-1.6 1.1-1.6 2.3M12 17h.01"/></svg></span>How it works</button>
+      </nav>
+      <div class="rail-note"><strong>Evidence first</strong>AI commentary suggests patterns to investigate. It does not confirm a network incident or root cause.</div>
+    </aside>
+
+    <main>
+      <section class="welcome">
+        <div><div class="eyebrow">Telecom analytics workspace</div><h1>Understand your network data.</h1><p>Explore call-event patterns, review reports, and generate a fresh analysis in a few clicks.</p></div>
+        <span class="date-pill" id="dateRange">Dataset not loaded</span>
+      </section>
+
+      <section class="card run-card" aria-labelledby="runTitle">
+        <div class="run-head"><div><h2 id="runTitle">Run a new analysis</h2><p>Processes the dataset, refreshes reports, and runs the local security scan.</p></div><span class="run-state" id="runState"><span class="dot"></span><span>Ready</span></span></div>
+        <div class="run-controls">
+          <div class="field"><label for="datasetPath">Dataset folder</label><input id="datasetPath" value="C:\Users\krisha\Desktop\incedo-project\dataset\data_by_date" aria-describedby="datasetHelp"><span id="datasetHelp" class="stamp">Leave as is to use the current CaDENCE dataset.</span></div>
+          <label class="check"><input id="withAI" type="checkbox" checked> Add Gemini commentary</label>
+          <button class="primary" id="runButton"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5 12 7-12 7V5Z"/></svg>Run analysis</button>
+        </div>
+        <div class="notice" id="notice" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="stats" aria-label="Dataset summary">
+        <article class="card stat"><div class="stat-top"><span>Call events analyzed</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h16M7 15l3-4 3 2 5-6"/></svg></span></div><div class="stat-value" id="events">—</div><div class="stat-foot">Rows in the current dataset release</div></article>
+        <article class="card stat"><div class="stat-top"><span>Drop-labelled records</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 18v3h14v-3"/></svg></span></div><div class="stat-value" id="drops">—</div><div class="stat-foot" id="dropShare">Share within this release</div></article>
+        <article class="card stat"><div class="stat-top"><span>Daily partitions</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div><div class="stat-value" id="partitions">—</div><div class="stat-foot">Files included in analysis</div></article>
+        <article class="card stat"><div class="stat-top"><span>Potential issues found</span><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M9 12h6"/></svg></span></div><div class="stat-value" id="findings">—</div><div class="stat-foot">Patterns matched by starter rules</div></article>
+      </section>
+
+      <section class="section" id="overviewView">
+        <div class="section-head"><div><h2>Recent output</h2><p>View the generated report, AI commentary, dashboard, and security results.</p></div><button class="secondary" id="refreshButton">Refresh</button></div>
+        <div class="card content-card">
+          <div class="content-toolbar"><select id="reportSelect" aria-label="Choose report"><option value="analytics">Analytics report</option><option value="gemini">Gemini commentary</option><option value="security">Security scan results</option></select><span class="stamp" id="reportStamp"></span><button class="secondary print-button" type="button">Print / Save PDF</button></div>
+          <article class="report-view" id="reportBody">Loading project reports…</article>
+        </div>
+        <div class="section-head"><div><h2>Task activity</h2><p>Progress and clear error messages appear here while a task runs.</p></div><button class="secondary" id="scanButton">Run security scan</button></div>
+        <div class="card"><pre class="log" id="jobLog" aria-live="polite"></pre></div>
+        <p class="footnote">The released dataset overrepresents drop-labelled calls. Shares describe this sample and should not be read as production failure rates.</p>
+      </section>
+
+      <section class="section" id="dashboardView" hidden>
+        <div class="section-head"><div><h2>Dataset dashboard</h2><p>Explore the precomputed charts and group comparisons.</p></div></div>
+        <div class="card content-card"><iframe class="dashboard" src="/dashboard" title="CaDENCE dataset dashboard"></iframe></div>
+      </section>
+
+      <section class="section" id="reportsView" hidden>
+        <div class="section-head"><div><h2>Reports</h2><p>Choose an analytics report or Gemini investigation commentary.</p></div></div>
+        <div class="card content-card"><div class="content-toolbar"><select id="reportSelect2" aria-label="Choose report"><option value="analytics">Analytics report</option><option value="gemini">Gemini commentary</option><option value="security">Security scan results</option></select><span class="stamp" id="reportStamp2"></span><button class="secondary print-button" type="button">Print / Save PDF</button></div><article class="report-view" id="reportBody2">Choose a report to view it.</article></div>
+      </section>
+
+      <section class="section" id="securityView" hidden>
+        <div class="section-head"><div><h2>Local security scan</h2><p>Read-only checks against the project’s starter rules.</p></div><button class="secondary" id="scanButton2">Run scan</button></div>
+        <div class="card content-card"><div class="content-toolbar"><span class="stamp">No files are changed by this scan.</span><button class="secondary print-button" type="button">Print / Save PDF</button></div><article class="report-view" id="securityBody">Loading scan results…</article></div>
+        <p class="footnote">A “potential issue” is a pattern matched by a local starter rule and should be checked by a developer. Zero matches means these rules found nothing; it is not a complete security audit.</p>
+      </section>
+
+      <section class="section" id="howView" hidden>
+        <div class="guide-intro"><div class="eyebrow">A field guide to this workspace</div><h2>From Parquet files to investigation leads.</h2><p>This page explains what each screen shows, which component creates it, what is sent to Gemini, and what happens when a run fails.</p></div>
+        <div class="guide-grid">
+          <article class="guide-step"><div class="step-no">01 / OVERVIEW</div><h3>Your current project snapshot</h3><p>The headline numbers come from <code>cadence-c-summary.json</code> and <code>devsecops-findings.json</code>. The report viewer loads saved files from <code>outputs</code>. The task panel shows the current or most recent run log.</p></article>
+          <article class="guide-step"><div class="step-no">02 / DATASET DASHBOARD</div><h3>Explore the released sample</h3><p>This is a standalone HTML dashboard with grouping and measure controls that update charts in your browser. It is a saved snapshot in <code>outputs</code>; the full pipeline currently does not rebuild that HTML when a new dataset is selected.</p></article>
+          <article class="guide-step"><div class="step-no">03 / REPORTS</div><h3>Two different kinds of analysis</h3><p>The analytics report is deterministic: Python reads the C summary and daily Parquet partitions, calculates group comparisons and a 1.5×IQR outlier scan, then writes Markdown. Gemini commentary is generated from aggregate counts, means, shares, and anomaly summaries—not raw Parquet rows. Both are checked and saved under <code>outputs</code>.</p></article>
+          <article class="guide-step"><div class="step-no">04 / SECURITY SCAN</div><h3>Local rules, read-only</h3><p>The agent scans project source and configuration for known patterns, writes a JSON result, and does not change the files. A potential issue is a rule match for a developer to inspect. Zero matches means these starter rules found nothing; it does not certify the project as secure.</p></article>
+          <article class="guide-step"><div class="step-no">05 / RUN ANALYSIS</div><h3>What the button starts</h3><ul><li>Reads the selected Parquet dataset in batches and calls the C analysis library.</li><li>Writes the C summary, daily metrics, and deterministic report.</li><li>If Gemini is checked, makes one structured-output API request for commentary.</li><li>Runs the local DevSecOps scan after earlier stages succeed.</li></ul><p>Processing the current 98 partitions takes several minutes. Gemini may add more time.</p></article>
+          <article class="guide-step"><div class="step-no">06 / ACTIVITY & PRINTING</div><h3>Watch, inspect, and save</h3><p>Activity logs stream from the background pipeline and refresh every two seconds. Reports are formatted for reading. Use <strong>Print / Save PDF</strong> and choose “Save as PDF” in the browser’s print dialog.</p></article>
+          <article class="guide-step guide-wide"><div class="step-no">RETRIES / FAILURE BEHAVIOR</div><h3>Does it automatically retry?</h3><p><strong>No.</strong> Gemini gets one request with a 180-second timeout. If it times out, returns invalid JSON, or the API returns a temporary error such as HTTP 503, the step stops and the app shows the error in Task activity. The app does not retry automatically. Pressing Run analysis again starts the pipeline from the beginning, including re-reading the dataset; it does not resume only the failed Gemini step.</p><div class="guide-callout">The dataset is drop-enriched. Its percentages describe this release, not production drop rates. The available fields can suggest investigation leads, but cannot prove a root cause.</div></article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmt = (value) => value == null ? '—' : Number(value).toLocaleString();
+    const labels = {analytics:'Analytics report',gemini:'Gemini commentary',security:'Security scan'};
+    let latestArtifacts = {};
+    let pollTimer = null;
+    function notice(message, kind='info') { const n=$('notice'); n.textContent=message; n.className=`notice show ${kind}`; }
+    function showView(view) {
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+      ['overview','dashboard','reports','security','how'].forEach(v=>$(v+'View').hidden=v!==view);
+      if(view==='dashboard') $('dashboardView').querySelector('iframe').src='/dashboard?ts='+Date.now();
+      if(view==='security') loadReport('security',$('securityBody'));
+    }
+    document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+    function escapeHtml(text) { return text.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+    function inlineMarkdown(text) {
+      return escapeHtml(text).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>');
+    }
+    function renderMarkdown(target,source) {
+      target.replaceChildren();
+      let paragraph=[], list=null, quote=[];
+      const flushParagraph=()=>{if(paragraph.length){const p=document.createElement('p');p.innerHTML=inlineMarkdown(paragraph.join(' '));target.append(p);paragraph=[];}};
+      const flushList=()=>{if(list){target.append(list);list=null;}};
+      const flushQuote=()=>{if(quote.length){const q=document.createElement('blockquote');q.innerHTML=inlineMarkdown(quote.join(' '));target.append(q);quote=[];}};
+      for(const line of source.split(/\r?\n/)) {
+        const heading=line.match(/^(#{1,3})\s+(.+)$/);
+        const bullet=line.match(/^\s*[-*]\s+(.+)$/);
+        const quoted=line.match(/^>\s?(.*)$/);
+        if(!line.trim()){flushParagraph();flushList();flushQuote();continue;}
+        if(heading){flushParagraph();flushList();flushQuote();const h=document.createElement('h'+heading[1].length);h.innerHTML=inlineMarkdown(heading[2]);target.append(h);continue;}
+        if(bullet){flushParagraph();flushQuote();if(!list)list=document.createElement('ul');const li=document.createElement('li');li.innerHTML=inlineMarkdown(bullet[1]);list.append(li);continue;}
+        if(quoted){flushParagraph();flushList();quote.push(quoted[1]);continue;}
+        flushList();flushQuote();paragraph.push(line.trim());
+      }
+      flushParagraph();flushList();flushQuote();
+    }
+    function renderSecurity(target,raw) {
+      const scan=JSON.parse(raw); const counts=scan.finding_counts||{}; const wrap=document.createElement('div');wrap.className='security-summary';
+      const title=document.createElement('h3');title.textContent='Security scan results';wrap.append(title);
+      const intro=document.createElement('p');intro.textContent=`The scan checked ${scan.files_scanned??'—'} project files and found ${scan.findings?.length??0} potential issue(s) using the local starter rules.`;wrap.append(intro);
+      const cards=document.createElement('div');cards.className='security-cards';
+      for(const [label,value] of [['Files checked',scan.files_scanned??'—'],['Potential issues',scan.findings?.length??0],['External scanners available',Object.keys(scan.external_scanners_available||{}).length]]) { const c=document.createElement('div');c.className='security-card';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=String(value);c.append(small,strong);cards.append(c); }
+      wrap.append(cards);
+      const help=document.createElement('p');help.className='security-help';help.textContent=scan.findings?.length?'Each potential issue is a rule match for a developer to inspect; it may be a false positive.':'No starter-rule patterns matched. This is a clean result for these checks only, not proof that the code has no security vulnerabilities.';wrap.append(help);
+      if(scan.findings?.length){const h=document.createElement('h3');h.textContent='Items to inspect';wrap.append(h);const ul=document.createElement('ul');for(const f of scan.findings){const li=document.createElement('li');li.textContent=`${f.severity||'Review'} · ${f.rule_id||f.rule||'Finding'} · ${f.path||f.file||'Project file'}${f.line?`:${f.line}`:''} — ${f.title||f.message||f.description||''}`;ul.append(li);}wrap.append(ul);}
+      const sev=document.createElement('p');sev.textContent='Severity counts: '+Object.entries(counts).map(([k,v])=>`${k}: ${v}`).join(' · ');wrap.append(sev);target.replaceChildren(wrap);
+    }
+    async function loadReport(name,target,stamp) {
+      target.textContent='Loading…';
+      try {
+        const r=await fetch('/api/report?name='+encodeURIComponent(name));
+        const data=await r.text();
+        if(!r.ok) throw new Error(JSON.parse(data).error||'Could not load report.');
+        if(name==='security') renderSecurity(target,data); else renderMarkdown(target,data);
+        if(stamp) {
+          const key={analytics:'analytics',gemini:'gemini',security:'security'}[name];
+          const when=latestArtifacts[key]?.updated_at;
+          stamp.textContent=when?`${labels[name]} · updated ${new Date(when).toLocaleString()}`:labels[name];
+        }
+      } catch(e) { target.textContent=e.message; }
+    }
+    function selectReport(name) {
+      $('reportSelect').value=name; $('reportSelect2').value=name;
+      loadReport(name,$('reportBody'),$('reportStamp'));
+      loadReport(name,$('reportBody2'),$('reportStamp2'));
+      if(name==='security') loadReport(name,$('securityBody'));
+    }
+    $('reportSelect').addEventListener('change',e=>selectReport(e.target.value));
+    $('reportSelect2').addEventListener('change',e=>selectReport(e.target.value));
+    function renderStatus(data) {
+      latestArtifacts=data.artifacts||{};
+      const s=data.summary||{};
+      $('events').textContent=fmt(s.events); $('drops').textContent=fmt(s.drop_labeled);
+      $('dropShare').textContent=s.drop_share==null?'Share within this release':(Number(s.drop_share)*100).toFixed(2)+'% of this release only';
+      $('partitions').textContent=fmt(s.partitions);
+      $('dateRange').textContent=s.date_start&&s.date_end?`${s.date_start} — ${s.date_end}`:'Dataset not loaded';
+      $('findings').textContent=data.security_findings==null?'—':fmt(data.security_findings);
+      const job=data.job||{}; const state=$('runState');
+      state.className='run-state '+(job.running?'running':job.exit_code===0?'done':job.exit_code!=null?'failed':'');
+      state.lastElementChild.textContent=job.running?'Running':job.exit_code===0?'Completed':job.exit_code!=null?'Needs attention':'Ready';
+      $('jobLog').textContent=(job.logs||[]).join('\n'); $('jobLog').scrollTop=$('jobLog').scrollHeight;
+      $('runButton').disabled=!!job.running; $('scanButton').disabled=!!job.running; $('scanButton2').disabled=!!job.running;
+      if(job.running&&!pollTimer) pollTimer=setInterval(refreshStatus,2000);
+      if(!job.running&&pollTimer){clearInterval(pollTimer);pollTimer=null;}
+      if(!job.running&&job.exit_code===0) notice(job.kind==='security'?'Security scan finished. Review its results below.':'Analysis finished. Reports and dashboard data are refreshed.','success');
+      if(!job.running&&job.exit_code!=null&&job.exit_code!==0) notice('The task stopped. Read the activity log for the cause.','error');
+    }
+    async function refreshStatus() { try { const r=await fetch('/api/status'); if(!r.ok) throw new Error('Status unavailable.'); const data=await r.json(); renderStatus(data); } catch(e) { notice('Cannot reach the local app server. Keep its launch window open and refresh this page.','error'); } }
+    async function startTask(kind) {
+      const body={kind};
+      if(kind==='pipeline'){body.dataset_path=$('datasetPath').value.trim();body.with_ai=$('withAI').checked;}
+      notice(kind==='security'?'Starting the read-only security scan…':'Starting dataset analysis. This can take several minutes…','info');
+      try { const r=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); const data=await r.json(); if(!r.ok) throw new Error(data.error||'Could not start task.'); await refreshStatus(); } catch(e) { notice(e.message,'error'); }
+    }
+    $('runButton').addEventListener('click',()=>startTask('pipeline'));
+    $('scanButton').addEventListener('click',()=>startTask('security'));
+    $('scanButton2').addEventListener('click',()=>startTask('security'));
+    document.querySelectorAll('.print-button').forEach(button=>button.addEventListener('click',()=>window.print()));
+    $('refreshButton').addEventListener('click',()=>{refreshStatus();selectReport($('reportSelect').value);});
+    refreshStatus(); selectReport('analytics');
+  </script>
+</body>
+</html>
