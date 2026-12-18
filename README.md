@@ -8,9 +8,10 @@ TraceWave turns call-disconnection records into reproducible summaries, daily me
 
 ## Project video
 
-[![Watch the TraceWave overview video](docs/images/video-cover.jpg)](docs/media/TraceWave-Overview-1080p.mp4)
 
-[Watch or download the 1080p overview](docs/media/TraceWave-Overview-1080p.mp4) · [Subtitles](docs/media/TraceWave-Overview.srt)
+https://github.com/user-attachments/assets/a0cac70e-230b-4a34-a996-845553f08ce2
+
+
 
 The video introduces the dataset, processing pipeline, workspace and interpretation limits.
 
