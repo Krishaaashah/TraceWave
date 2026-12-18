@@ -14,6 +14,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from webapp import analytics_views
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = ROOT / "outputs"
@@ -24,6 +27,7 @@ DEFAULT_DATASET = Path(os.environ.get(
 ))
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("NETWORK_APP_PORT", "8765"))
+active_dataset = DEFAULT_DATASET
 REPORTS = {
     "analytics": ("Analytics report", "cadence-analytics-report.md"),
     "gemini": ("Gemini commentary", "cadence-gemini-report.md"),
@@ -155,8 +159,36 @@ class Handler(BaseHTTPRequestHandler):
             self._report(parse_qs(parsed.query).get("name", [""])[0])
         elif parsed.path == "/api/daily":
             self._daily()
+        elif parsed.path in {"/workspace.js", "/workspace.css"}:
+            mime = "text/javascript" if parsed.path.endswith(".js") else "text/css"
+            self._file(STATIC / parsed.path.lstrip("/"), mime + "; charset=utf-8")
+        elif parsed.path.startswith("/api/workspace/"):
+            self._workspace_get(parsed.path, parse_qs(parsed.query))
         else:
             self._json(404, {"error": "Not found."})
+
+    def _workspace_get(self, path: str, query: dict) -> None:
+        arg = lambda key, default="": query.get(key, [default])[0]
+        try:
+            if path == "/api/workspace/health":
+                result = analytics_views.health(OUTPUTS, arg("start"), arg("end"))
+            elif path == "/api/workspace/dataset":
+                result = {"path": str(active_dataset), "available": active_dataset.is_dir()}
+            elif path == "/api/workspace/investigate":
+                result = analytics_views.investigate(active_dataset, arg("date"), arg("outcome"),
+                    arg("rat"), arg("handover"), int(arg("offset", "0")))
+            elif path == "/api/workspace/history":
+                result = {"items": analytics_views.history_list(OUTPUTS)}
+            elif path == "/api/workspace/snapshot":
+                self._send(200, analytics_views.snapshot_report(OUTPUTS, arg("id"), arg("kind")).encode(),
+                           "text/plain; charset=utf-8")
+                return
+            else:
+                self._json(404, {"error": "View not found."})
+                return
+            self._json(200, result)
+        except (ValueError, FileNotFoundError, ImportError, OSError) as exc:
+            self._json(400, {"error": str(exc)})
 
     def do_POST(self) -> None:  # noqa: N802
         if not self._host_is_local():
@@ -165,6 +197,38 @@ class Handler(BaseHTTPRequestHandler):
         origin = self.headers.get("Origin")
         if origin and urlparse(origin).hostname not in {"127.0.0.1", "localhost"}:
             self._json(403, {"error": "Cross-origin requests are not allowed."})
+            return
+        if self.path == "/api/workspace/dataset":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("Invalid request size.")
+                data = json.loads(self.rfile.read(length))
+                folder = Path(str(data.get("path", ""))).expanduser()
+                if not folder.is_dir() or not any(folder.glob("date=*/*.parquet")):
+                    raise ValueError("Choose a folder containing date=YYYY-MM-DD Parquet partitions.")
+                global active_dataset
+                active_dataset = folder.resolve()
+                self._json(200, {"path": str(active_dataset), "available": True})
+            except (ValueError, OSError) as exc:
+                self._json(400, {"error": str(exc)})
+            return
+        if self.path == "/api/workspace/answer":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("Invalid request size.")
+                data = json.loads(self.rfile.read(length))
+                self._json(200, analytics_views.answer(OUTPUTS, str(data.get("question", "")),
+                                                       bool(data.get("use_ai", False))))
+            except (ValueError, OSError, KeyError) as exc:
+                self._json(400, {"error": str(exc)})
+            return
+        if self.path == "/api/workspace/snapshot":
+            try:
+                self._json(200, analytics_views.save_snapshot(OUTPUTS))
+            except OSError as exc:
+                self._json(400, {"error": str(exc)})
             return
         if self.path != "/api/run":
             self._json(404, {"error": "Not found."})
@@ -195,6 +259,8 @@ class Handler(BaseHTTPRequestHandler):
                 "exit_code": None,
                 "logs": [],
             })
+            if kind == "pipeline":
+                active_dataset = Path(dataset_path).expanduser() if dataset_path else DEFAULT_DATASET
         threading.Thread(target=run_job, args=(kind, dataset_path, with_ai), daemon=True).start()
         self._json(202, {"accepted": True})
 

@@ -8,12 +8,13 @@ TraceWave turns call-disconnection records into reproducible summaries, daily me
 
 ## Project video
 
+[![Watch the updated TraceWave overview video](docs/images/video-cover.jpg)](docs/media/TraceWave-Overview-1080p.mp4)
 
-https://github.com/user-attachments/assets/a0cac70e-230b-4a34-a996-845553f08ce2
+[Watch or download the updated 1080p overview](docs/media/TraceWave-Overview-1080p.mp4) · [Subtitles](docs/media/TraceWave-Overview.srt)
 
+[Earlier overview](https://github.com/user-attachments/assets/a0cac70e-230b-4a34-a996-845553f08ce2)
 
-
-The video introduces the dataset, processing pipeline, workspace and interpretation limits.
+The video introduces the dataset, processing pipeline, new exploration views, and interpretation limits.
 
 ## Explore the workspace
 
@@ -26,6 +27,30 @@ The overview displays the latest saved event totals, drop-labelled share and dai
 Explore signal measurements and group comparisons using the chart controls. The dashboard is a saved HTML snapshot of the CaDENCE release.
 
 ![CaDENCE dashboard showing signal and group comparisons](docs/images/dataset-charts.png)
+
+### Network health explorer
+
+Filter the saved daily metrics by date. The trend and totals update for the selection. Choose **Inspect day** to open the corresponding local records.
+
+![Network health explorer](docs/images/health.png)
+
+### Call investigator
+
+Select a local date-partitioned Parquet folder, then filter records by outcome, disconnect RAT code and handover. Each page scans at most 100,000 rows in file order. Use **Continue scanning** to examine later records. The displayed columns exclude subscriber identifiers.
+
+![Call investigator](docs/images/investigate.png)
+
+### Ask TraceWave
+
+Ask about signals, handovers, RAT groups or daily trends. Local answers use saved aggregates. Optional Gemini answers send the question and aggregate summary to Gemini. Raw call rows are excluded. If Gemini fails, the app returns a local summary with a warning.
+
+![Ask TraceWave](docs/images/ask.png)
+
+### Report history
+
+Save a snapshot of the current analytics and available commentary reports. Open a snapshot and use **Print / Save PDF** to export it. Snapshots are stored locally under `outputs/report-history`.
+
+![Report history](docs/images/studio.png)
 
 ### Reports
 
@@ -127,7 +152,7 @@ TraceWave/
 ├── c-call-analysis/    C11 library, Python adapter and reports
 ├── devsecops-agent/    Local project review component
 ├── outputs/            Saved reports, metrics and dashboard
-├── webapp/             Local server and browser interface
+├── webapp/             Local server, analytics views and browser interface
 ├── docs/
 │   ├── images/         README screenshots and video cover
 │   └── media/          Overview video and subtitles

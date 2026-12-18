@@ -39,6 +39,7 @@
     @media(max-width:1000px){.rail{padding:10px 12px}.nav button.active:before{top:auto;bottom:2px;left:12px;width:20px;height:2px}.guide-grid{grid-template-columns:1fr 1fr}}
     @media(max-width:600px){.welcome{padding:18px;min-height:0}.welcome:after{right:-120px}.guide-grid{grid-template-columns:1fr}.guide-wide{grid-column:auto}.run-head{align-items:flex-start}}
   </style>
+<link rel="stylesheet" href="/workspace.css">
 </head>
 <body>
   <div class="topbar">
@@ -53,6 +54,10 @@
         <button data-view="dashboard"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="M8 15l3-4 3 2 5-7"/></svg></span>Dataset dashboard</button>
         <button data-view="reports"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 13h7M9 17h7"/></svg></span>Reports</button>
         <button data-view="security"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>Security scan</button>
+        <button data-view="health"><span class="icon">◈</span>Network health</button>
+        <button data-view="investigate"><span class="icon">◎</span>Call investigator</button>
+        <button data-view="ask"><span class="icon">✧</span>Ask TraceWave</button>
+        <button data-view="studio"><span class="icon">▤</span>Report history</button>
         <button data-view="how"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-.9.7-1.6 1.1-1.6 2.3M12 17h.01"/></svg></span>How it works</button>
       </nav>
       <div class="rail-note"><strong>Evidence first</strong>AI commentary suggests patterns to investigate. It does not confirm a network incident or root cause.</div>
@@ -108,6 +113,41 @@
         <p class="footnote">A “potential issue” is a pattern matched by a local starter rule and should be checked by a developer. Zero matches means these rules found nothing; it is not a complete security audit.</p>
       </section>
 
+      <section class="section" id="healthView" hidden>
+        <div class="section-head"><div><h2>Network health explorer</h2><p>Explore daily metrics from the latest saved analysis.</p></div></div>
+        <div class="tw-panel">
+          <div class="eyebrow">Daily trend</div>
+          <div class="tw-controls"><label>From<input type="date" id="healthStart"></label><label>To<input type="date" id="healthEnd"></label><button class="primary" id="healthApply">Apply range</button></div>
+          <div class="tw-metrics" id="healthStats"></div>
+          <div class="tw-chart" id="healthChart"></div>
+          <p class="tw-note">The share is calculated within the drop-enriched release. It is not a production failure rate.</p>
+        </div>
+        <div class="tw-panel"><h3>Daily breakdown</h3><div class="tw-scroll"><table><thead><tr><th>Date</th><th>Records</th><th>Drop share</th><th></th></tr></thead><tbody id="healthDays"></tbody></table></div></div>
+      </section>
+      <section class="section" id="investigateView" hidden>
+        <div class="section-head"><div><h2>Call investigator</h2><p>Inspect local records for a selected day.</p></div></div>
+        <div class="tw-panel"><div class="tw-controls"><label>Local Parquet folder<input id="inspectFolder" class="tw-input" size="45"></label><button class="secondary" id="useFolder">Use folder</button></div><p class="tw-note" id="folderStatus">Loading current folder…</p></div>
+        <div class="tw-panel"><div class="tw-controls">
+          <label>Date<input type="date" id="inspectDate"></label>
+          <label>Outcome<select id="inspectOutcome"><option value="">All</option><option value="drop">Drop-labelled</option><option value="normal">Non-drop</option></select></label>
+          <label>Disconnect RAT code<input id="inspectRat" placeholder="Any code" type="number" min="0"></label>
+          <label>Handover<select id="inspectHandover"><option value="">Any</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+          <button class="primary" id="inspectSearch">Find records</button>
+        </div><p class="tw-note">Each search page scans up to 100,000 rows in file order. Continue to inspect later rows. Results are individual records, without subscriber identifiers.</p></div>
+        <div class="tw-panel"><h3>Matching records</h3><p class="tw-note" id="inspectMeta">Choose a date and find records.</p><div id="inspectResult"></div><div class="tw-controls"><button class="secondary" id="inspectNext" disabled>Continue scanning</button></div></div>
+      </section>
+      <section class="section" id="askView" hidden>
+        <div class="section-head"><div><h2>Ask TraceWave</h2><p>Ask about signals, handovers, RAT groups, or daily trends.</p></div></div>
+        <div class="tw-panel"><form id="askForm"><label class="tw-label">Your question<input class="tw-input" id="askQuestion" maxlength="500" required placeholder="How do handovers compare?"></label>
+          <div class="tw-controls"><label><span><input type="checkbox" id="askAI"> Use Gemini for this answer</span></label><button class="primary" id="askSubmit">Ask question</button></div>
+          <p class="tw-note">Local answers use saved summaries. If Gemini is enabled, your question and aggregate evidence are sent to the provider. Raw call records are excluded.</p>
+        </form><div class="tw-answer" id="askResult" aria-live="polite">Your answer will appear here.</div></div>
+      </section>
+      <section class="section" id="studioView" hidden>
+        <div class="section-head"><div><h2>Report history</h2><p>Save a snapshot of current analytics and commentary reports.</p></div><button class="primary" id="saveSnapshot">Save snapshot</button></div>
+        <div class="tw-panel"><h3>Saved snapshots</h3><div id="historyList"></div></div>
+        <div class="card content-card"><div class="content-toolbar"><span class="stamp">Snapshot preview</span><button class="secondary" id="historyPrint">Print / Save PDF</button></div><article class="report-view" id="historyPreview">Choose a saved report above.</article></div>
+      </section>
       <section class="section" id="howView" hidden>
         <div class="guide-intro"><div class="eyebrow">A field guide to this workspace</div><h2>From Parquet files to investigation leads.</h2><p>This page explains what each screen shows, which component creates it, what is sent to Gemini, and what happens when a run fails.</p></div>
         <div class="guide-grid">
@@ -131,7 +171,7 @@
     function notice(message, kind='info') { const n=$('notice'); n.textContent=message; n.className=`notice show ${kind}`; }
     function showView(view) {
       document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-      ['overview','dashboard','reports','security','how'].forEach(v=>$(v+'View').hidden=v!==view);
+      ['overview','dashboard','reports','security','health','investigate','ask','studio','how'].forEach(v=>$(v+'View').hidden=v!==view);
       if(view==='dashboard') $('dashboardView').querySelector('iframe').src='/dashboard?ts='+Date.now();
       if(view==='security') loadReport('security',$('securityBody'));
     }
@@ -223,5 +263,6 @@
     $('refreshButton').addEventListener('click',()=>{refreshStatus();selectReport($('reportSelect').value);});
     refreshStatus(); selectReport('analytics');
   </script>
+<script src="/workspace.js"></script>
 </body>
 </html>

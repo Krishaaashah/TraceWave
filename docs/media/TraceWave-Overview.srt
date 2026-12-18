@@ -1,103 +1,107 @@
 1
-00:00:00,450 --> 00:00:06,089
+00:00:00,450 --> 00:00:06,143
 Every call leaves a signal. Across millions of records, the patterns can be
 
 2
-00:00:06,089 --> 00:00:07,367
+00:00:06,143 --> 00:00:07,433
 difficult to see.
 
 3
-00:00:08,717 --> 00:00:14,131
+00:00:08,783 --> 00:00:14,287
 TraceWave turns a large telecom dataset into a clear, local analytics
 
 4
-00:00:14,131 --> 00:00:20,174
+00:00:14,287 --> 00:00:20,429
 workspace. It brings together a C analysis library, Python processing, and an
 
 5
-00:00:20,174 --> 00:00:21,900
+00:00:20,429 --> 00:00:22,183
 interactive dashboard.
 
 6
-00:00:23,250 --> 00:00:28,369
+00:00:23,533 --> 00:00:28,806
 The source is the CaDENCE dataset. This release contains more than one hundred
 
 7
-00:00:28,369 --> 00:00:33,292
+00:00:28,806 --> 00:00:33,876
 and twenty five million call event records across ninety eight daily files.
 
 8
-00:00:33,292 --> 00:00:38,214
+00:00:33,876 --> 00:00:38,945
 Python reads the Parquet files in batches and passes normalized events into
 
 9
-00:00:38,214 --> 00:00:39,133
+00:00:38,945 --> 00:00:39,892
 the C library.
 
 10
-00:00:40,483 --> 00:00:45,853
+00:00:41,242 --> 00:00:46,735
 The library accumulates counts by outcome, radio access technology, handover,
 
 11
-00:00:45,853 --> 00:00:51,223
+00:00:46,735 --> 00:00:52,228
 and signal measurements. Python then calculates daily summaries and generates
 
 12
-00:00:51,223 --> 00:00:56,453
+00:00:52,228 --> 00:00:57,578
 a reproducible analytics report. A statistical rule highlights unusual days
 
 13
-00:00:56,453 --> 00:00:58,267
+00:00:57,578 --> 00:00:59,433
 for further investigation.
 
 14
-00:00:59,617 --> 00:01:05,274
-The TraceWave workspace brings these results together. The overview displays
+00:01:00,783 --> 00:01:06,072
+The network health explorer filters daily trends by date. Select a day to open
 
 15
-00:01:05,274 --> 00:01:10,932
-the latest saved totals. The dataset dashboard lets you explore comparisons.
+00:01:06,072 --> 00:01:11,158
+the call investigator, where outcome, radio technology and handover filters
 
 16
-00:01:10,932 --> 00:01:14,133
-Reports can be opened and printed as a PDF.
+00:01:11,158 --> 00:01:14,142
+help inspect local records in bounded pages.
 
 17
-00:01:15,483 --> 00:01:20,845
+00:01:15,492 --> 00:01:20,903
 Optional Gemini commentary turns aggregate evidence into readable findings and
 
 18
-00:01:20,845 --> 00:01:26,070
+00:01:20,903 --> 00:01:26,176
 investigation leads. Individual call records stay out of the request. If the
 
 19
-00:01:26,070 --> 00:01:31,294
+00:01:26,176 --> 00:01:31,448
 request fails, the local analysis remains available, and previous commentary
 
 20
-00:01:31,294 --> 00:01:32,600
+00:01:31,448 --> 00:01:32,767
 may still be shown.
 
 21
-00:01:33,950 --> 00:01:39,041
-The project also includes a local review component and a task activity panel.
+00:01:34,117 --> 00:01:39,362
+Ask TraceWave about signals, handovers or trends using local summaries, with
 
 22
-00:01:39,041 --> 00:01:44,067
-The panel shows the progress of a run and reports errors when a stage fails.
+00:01:39,362 --> 00:01:44,193
+optional Gemini answers. Report history saves snapshots of the current
 
 23
-00:01:45,417 --> 00:01:50,262
-The sample is enriched for dropped calls. Its percentages describe this
+00:01:44,193 --> 00:01:48,058
+analytics and commentary for later reading and printing.
 
 24
-00:01:50,262 --> 00:01:54,903
-dataset, and the observed relationships are leads for investigation.
+00:01:49,408 --> 00:01:54,298
+The sample is enriched for dropped calls. Its percentages describe this
 
 25
-00:01:54,903 --> 00:01:59,067
-Confirming a cause would require additional network evidence.
+00:01:54,298 --> 00:01:58,982
+dataset, and the observed relationships are leads for investigation.
 
 26
-00:02:00,417 --> 00:02:05,567
+00:01:58,982 --> 00:02:03,183
+Confirming a cause would require additional network evidence.
+
+27
+00:02:04,533 --> 00:02:09,558
 TraceWave. From call records to understandable insights.

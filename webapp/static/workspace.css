@@ -1,0 +1,18 @@
+.tw-panel{padding:20px;margin-bottom:14px;background:#fffefa;border:1px solid #dce1e7;border-radius:15px;box-shadow:0 8px 24px #19263a0b}
+.tw-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:14px 0}
+.tw-controls label,.tw-label{display:grid;gap:5px;font-size:12px;color:#59677a;font-weight:650}
+.tw-controls input,.tw-controls select,.tw-input{border:1px solid #d6dce4;border-radius:8px;background:white;color:#253247;padding:9px 11px;font:inherit;font-size:13px;min-height:38px}
+.tw-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.tw-metric{background:#f0f3e3;border:1px solid #dce4be;border-radius:10px;padding:13px}
+.tw-metric small,.tw-metric strong{display:block}.tw-metric small{color:#536044;font-size:11px}.tw-metric strong{font-size:23px;letter-spacing:-.04em;margin-top:4px}
+.tw-chart svg{width:100%;display:block;max-height:265px}.tw-scroll{overflow:auto;max-height:350px}
+.tw-panel table{border-collapse:collapse;width:100%;font-size:12px;text-align:left}.tw-panel th,.tw-panel td{padding:9px 10px;border-bottom:1px solid #e3e6e9;white-space:nowrap}.tw-panel th{color:#627087;background:#f3f5f0;position:sticky;top:0}
+.tw-link{border:0;background:#e9efd3;color:#354a19;padding:6px 10px;border-radius:7px;font-size:12px;cursor:pointer}.tw-link:hover{background:#dce8ad}
+.tw-note{font-size:12px;color:#657185;line-height:1.6}.tw-answer{background:#f3f5ed;border-radius:10px;padding:14px;line-height:1.6;overflow-wrap:anywhere}.tw-answer pre{white-space:pre-wrap;font-size:11px}
+.tw-history-row{display:flex;gap:9px;align-items:center;padding:9px 0;border-bottom:1px solid #e2e5e8;font-size:12px}
+body.tw-focused .welcome,body.tw-focused .run-card,body.tw-focused .stats{display:none}
+body.tw-focused .section-head{margin-top:8px;margin-bottom:20px}
+body.tw-focused .section-head h2{font-size:29px;letter-spacing:-.045em}
+body.tw-focused .section-head p{font-size:14px}
+@media(max-width:600px){.tw-metrics{grid-template-columns:1fr}.tw-panel{padding:14px}}
+@media print{.tw-controls,.tw-link,#historyList,#saveSnapshot,#historyPrint{display:none!important}.tw-panel{box-shadow:none;border:0}}
